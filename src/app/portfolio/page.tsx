@@ -77,7 +77,7 @@ export default function PortfolioPage() {
           Enter a ticker and a share count. The latest closing price is fetched for you.
         </EmptyState>
       ) : (
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           {s!.missingFxCount + s!.missingPriceCount > 0 && (
             <div role="alert" className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm">
               Totals are incomplete:{" "}
@@ -86,7 +86,7 @@ export default function PortfolioPage() {
                 s!.missingFxCount && `${s!.missingFxCount} without an exchange rate`,
               ].filter(Boolean).join(", ")}
               .{" "}
-              {s!.missingFxCount > 0 && <Link href="/settings#fx" className="underline">Set a manual FX rate</Link>}{" "}
+              {s!.missingFxCount > 0 && <><Link href="/settings#fx" className="underline">Set a manual FX rate</Link>.</>}{" "}
               Value history pauses until this is fixed.
             </div>
           )}
