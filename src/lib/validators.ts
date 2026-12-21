@@ -125,7 +125,8 @@ const optionalPrice = z.preprocess((v) => (v === "" ? null : v), priceSchema.nul
 const holdingFields = {
   shares: sharesSchema,
   avgCost: optionalPrice,
-  currency: blankToUndefined(currencySchema),
+  // "" or null means: take the currency from the quote.
+  currency: z.preprocess((v) => (v === "" ? null : v), currencySchema.nullish()),
   displayName: optionalText(120),
   manualPrice: optionalPrice,
   notes: optionalText(2000),
