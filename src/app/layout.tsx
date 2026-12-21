@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/layout/AppShell";
+import { QuickAddProvider } from "@/components/layout/QuickAddModal";
 import { Providers } from "@/components/layout/Providers";
 import "./globals.css";
 
@@ -13,7 +14,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body>
         <Providers>
-          <AppShell>{children}</AppShell>
+          <QuickAddProvider>
+            <AppShell>{children}</AppShell>
+          </QuickAddProvider>
         </Providers>
       </body>
     </html>

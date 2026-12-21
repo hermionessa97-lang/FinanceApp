@@ -127,3 +127,17 @@
     @apply font-sans;
     }
 }
+@theme inline {
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+}
+
+:root {
+  --positive: #067a46;
+  --negative: #c2262e;
+}
+
+.dark {
+  --positive: #3ecf8e;
+  --negative: #ff7b7b;
+}

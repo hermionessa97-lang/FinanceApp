@@ -5,11 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useQuickAdd } from "./QuickAddModal";
 import { NAV_ITEMS } from "./nav";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const quickAdd = useQuickAdd();
   const brand = (
     <Link href="/" className="flex items-center gap-2 font-semibold">
       <Wallet className="size-5" aria-hidden /> Ledger
@@ -35,7 +37,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           ))}
         </nav>
-        <Button className="mt-4" size="lg" data-quick-add>
+        <Button className="mt-4" size="lg" onClick={quickAdd}>
           <Plus /> Quick Add
           <kbd className="ml-auto rounded border border-primary-foreground/30 px-1.5 text-xs">N</kbd>
         </Button>
@@ -57,7 +59,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         size="icon"
         className="fixed right-4 bottom-20 z-40 size-14 rounded-full shadow-lg md:hidden"
         aria-label="Quick add"
-        data-quick-add
+        onClick={quickAdd}
       >
         <Plus className="size-6" />
       </Button>
