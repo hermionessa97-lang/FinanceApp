@@ -7,7 +7,7 @@ import * as schema from "./schema";
 export type Db = BetterSQLite3Database<typeof schema> & { $client: Database.Database };
 
 export function openDb(file = process.env.DATABASE_URL || "./data/finance.db"): Db {
-  if (file !== ":memory:") fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+  if (file !== ":memory:") fs.mkdirSync(path.dirname(path.resolve(/*turbopackIgnore: true*/ file)), { recursive: true });
   const client = new Database(file);
   client.pragma("journal_mode = WAL");
   client.pragma("foreign_keys = ON");
