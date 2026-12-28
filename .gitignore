@@ -5,3 +5,39 @@ data/
 !.env.example
 next-env.d.ts
 *.tsbuildinfo
+
+# Databases, data exports and documents
+*.db
+*.db-*
+*.sqlite*
+*.csv
+*.xls*
+*.pdf
+finance-backup*.json
+exports/
+dump*.sql
+
+# Images, such as screenshots, except the ones the app serves
+*.png
+*.jpg
+*.jpeg
+!public/**/*.png
+!public/**/*.jpg
+!public/**/*.jpeg
+!src/app/**/icon*.png
+!src/app/**/icon*.jpg
+!src/app/**/icon*.jpeg
+!src/app/**/apple-icon*.png
+!src/app/**/apple-icon*.jpg
+!src/app/**/apple-icon*.jpeg
+!src/app/**/opengraph-image*.png
+!src/app/**/opengraph-image*.jpg
+!src/app/**/opengraph-image*.jpeg
+!src/app/**/twitter-image*.png
+!src/app/**/twitter-image*.jpg
+!src/app/**/twitter-image*.jpeg
+
+# Keys and local settings
+*.pem
+*.key
+.claude/settings.local.json
