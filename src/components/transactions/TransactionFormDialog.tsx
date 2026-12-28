@@ -12,20 +12,26 @@ import { api, useApi } from "@/lib/client";
 import { todayLocal } from "@/lib/dates";
 import { PAYMENT_METHODS } from "@/lib/validators";
 
-export type TransactionDraft = { mode: "create" | "edit" | "duplicate"; source?: TransactionView };
+export type TransactionDraft = {
+  mode: "create" | "edit" | "duplicate";
+  source?: TransactionView;
+  /** Starting values for a new entry. */
+  type?: "income" | "expense";
+  date?: string;
+};
 
 export function TransactionFormDialog({ draft, onClose }: { draft: TransactionDraft | null; onClose: () => void }) {
   // Remount per draft so the form starts from fresh values each time it opens.
   return draft ? <Form key={`${draft.mode}-${draft.source?.id ?? "new"}`} draft={draft} onClose={onClose} /> : null;
 }
 
-function Form({ draft: { mode, source }, onClose }: { draft: TransactionDraft; onClose: () => void }) {
+function Form({ draft: { mode, source, type, date }, onClose }: { draft: TransactionDraft; onClose: () => void }) {
   const { data: categories = [] } = useApi<Category[]>("/api/categories?includeArchived=true");
   const [form, setForm] = useState({
-    type: source?.type ?? ("expense" as "income" | "expense"),
+    type: source?.type ?? type ?? ("expense" as "income" | "expense"),
     title: source?.title ?? "",
     amount: source ? (source.amountCents / 100).toFixed(2) : "",
-    date: mode === "edit" && source ? source.date : todayLocal(),
+    date: mode === "edit" && source ? source.date : (date ?? todayLocal()),
     categoryId: source ? String(source.categoryId) : "",
     paymentMethod: source?.paymentMethod ?? "",
     notes: source?.notes ?? "",

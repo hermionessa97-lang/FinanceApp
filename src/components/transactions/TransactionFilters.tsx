@@ -65,10 +65,13 @@ export function TransactionFilters({
   value,
   onChange,
   categories,
+  lockType = false,
 }: {
   value: Filters;
   onChange: (next: Filters) => void;
   categories: Category[];
+  /** Hides the type buttons on a page that only shows one type. */
+  lockType?: boolean;
 }) {
   const set = (patch: Partial<Filters>) => onChange({ ...value, ...patch });
   const options = categories.filter((c) => !value.type || c.type === value.type);
@@ -87,7 +90,7 @@ export function TransactionFilters({
             onChange={(e) => set({ q: e.target.value })}
           />
         </div>
-        <div className="flex gap-1" role="group" aria-label="Type">
+        {!lockType && <div className="flex gap-1" role="group" aria-label="Type">
           {([["", "All"], ["income", "Income"], ["expense", "Expense"]] as const).map(([type, label]) => (
             <Button
               key={label}
@@ -98,7 +101,7 @@ export function TransactionFilters({
               {label}
             </Button>
           ))}
-        </div>
+        </div>}
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <NativeSelect aria-label="Category" value={value.categoryId} onChange={(e) => set({ categoryId: e.target.value })}>
